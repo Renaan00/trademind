@@ -19,7 +19,7 @@
  * ```
  */
 
-import { getRequest } from "@tanstack/react-start/server";
+import { getRequest } from '@tanstack/react-start/server';
 
 /**
  * Get the current user's ID, or null if not authenticated.
@@ -27,7 +27,7 @@ import { getRequest } from "@tanstack/react-start/server";
  */
 export function getUserId(): string | null {
 	const request = getRequest();
-	return request.headers.get("x-whop-user-id");
+	return request.headers.get('x-whop-user-id');
 }
 
 /**
@@ -37,7 +37,7 @@ export function getUserId(): string | null {
 export function requireUserId(): string {
 	const userId = getUserId();
 	if (!userId) {
-		throw new Error("Not authenticated");
+		throw new Error('Not authenticated');
 	}
 	return userId;
 }

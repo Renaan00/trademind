@@ -9,11 +9,11 @@
  * See: https://dev.whop.com/api-reference/v5/webhooks
  */
 
-import "@tanstack/react-start";
-import { createFileRoute } from "@tanstack/react-router";
-import type { UnwrapWebhookEvent } from "@whop/sdk/resources/webhooks";
+import '@tanstack/react-start';
+import { createFileRoute } from '@tanstack/react-router';
+import type { UnwrapWebhookEvent } from '@whop/sdk/resources/webhooks';
 
-export const Route = createFileRoute("/api/webhooks")({
+export const Route = createFileRoute('/api/webhooks')({
 	server: {
 		handlers: {
 			POST: async ({ request }) => {

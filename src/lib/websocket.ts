@@ -7,7 +7,7 @@
  * DO NOT MODIFY THIS FILE — it is part of the framework infrastructure.
  */
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from 'react';
 
 interface UseWebSocketOptions {
 	/** Called when a message is received from the server. */
@@ -48,9 +48,7 @@ interface UseWebSocketReturn {
  * }
  * ```
  */
-export function useWebSocket(
-	options?: UseWebSocketOptions,
-): UseWebSocketReturn {
+export function useWebSocket(options?: UseWebSocketOptions): UseWebSocketReturn {
 	const [lastMessage, setLastMessage] = useState<unknown | null>(null);
 	const [isConnected, setIsConnected] = useState(false);
 	const onMessageRef = useRef(options?.onMessage);
@@ -65,7 +63,7 @@ export function useWebSocket(
 		function connect() {
 			if (unmounted) return;
 
-			const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+			const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
 			const url = `${protocol}//${window.location.host}/_ws`;
 
 			ws = new WebSocket(url);

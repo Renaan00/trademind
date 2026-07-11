@@ -12,7 +12,7 @@
  * DO NOT MODIFY THIS FILE — it is part of the framework infrastructure.
  */
 
-import Whop from "@whop/sdk";
+import Whop from '@whop/sdk';
 
 let _client: Whop | null = null;
 
@@ -35,17 +35,17 @@ export async function whop(): Promise<Whop> {
 		// Dev: proxy through tool-server → worker → Whop API
 		_client = new Whop({
 			appID: process.env.APP_ID,
-			apiKey: "dev-proxy",
-			baseURL: "http://localhost:8799/whop-proxy/api/v1",
+			apiKey: 'dev-proxy',
+			baseURL: 'http://localhost:8799/whop-proxy/api/v1',
 		});
 	} else {
 		// Production: outbound worker intercepts all fetch() calls
 		// to the Whop API and injects the real API key automatically.
 		// APP_ID is resolved from the isolate env via cloudflare:workers.
-		const mod = await import("cloudflare:workers");
+		const mod = await import('cloudflare:workers');
 		_client = new Whop({
 			appID: mod.env.APP_ID as string,
-			apiKey: "outbound-managed",
+			apiKey: 'outbound-managed',
 		});
 	}
 

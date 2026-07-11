@@ -7,7 +7,7 @@
  * DO NOT MODIFY THIS FILE — it is part of the framework infrastructure.
  */
 
-import { createDevClient, createProductionClient } from "./client";
+import { createDevClient, createProductionClient } from './client';
 
 type DrizzleClient = ReturnType<typeof createDevClient>;
 
@@ -58,14 +58,14 @@ export async function broadcast(message: unknown): Promise<void> {
 
 	if (import.meta.env.DEV) {
 		// Dev: POST to tool server which relays to connected WS clients
-		await fetch("http://localhost:8799/local-db/broadcast", {
-			method: "POST",
-			headers: { "Content-Type": "application/json" },
+		await fetch('http://localhost:8799/local-db/broadcast', {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify({ payload }),
 		});
 	} else {
 		// Production: RPC to ScopedDatabaseService → AppDatabaseDO → all WS clients
-		const mod = await import("cloudflare:workers");
+		const mod = await import('cloudflare:workers');
 		await mod.env.DB.broadcast(payload);
 	}
 }
