@@ -1,0 +1,22 @@
+{
+	"$schema": "./node_modules/oxfmt/configuration_schema.json",
+	"arrowParens": "always",
+	"bracketSameLine": false,
+	"ignorePatterns": [
+		"*.jsonc",
+		"bun.lock",
+		"dist/",
+		"build/",
+		"node_modules/",
+		"*.generated.*",
+		"coverage/",
+		".git/",
+		"src/routeTree.gen.ts"
+	],
+	"printWidth": 120,
+	"semi": true,
+	"singleQuote": true,
+	"tabWidth": 2,
+	"trailingComma": "all",
+	"useTabs": true
+}

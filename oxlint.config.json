@@ -1,0 +1,15 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"categories": {
+		"correctness": "error",
+		"suspicious": "error",
+		"perf": "error"
+	},
+	"rules": {
+		"react/no-children-prop": "off",
+		"react/jsx-key": "off",
+		"react-perf/jsx-no-new-object-as-prop": "off",
+		"react-perf/jsx-no-new-array-as-prop": "off"
+	},
+	"ignorePatterns": ["dist", "build", "node_modules", "*.generated.*", "src/routeTree.gen.ts"]
+}
